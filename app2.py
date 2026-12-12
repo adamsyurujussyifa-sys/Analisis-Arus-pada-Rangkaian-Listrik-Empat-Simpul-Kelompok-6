@@ -17,13 +17,13 @@ def analisis(A, b, tol=1e-9):
     rA = np.linalg.matrix_rank(A, tol)
     rAb = np.linalg.matrix_rank(np.column_stack([A, b]), tol)
     U, s, Vt = np.linalg.svd(A)
-    null = Vt[rA:].T                      # basis ruang null (ortonormal)
-    x_min = np.linalg.pinv(A) @ b         # norma minimum / kuadrat terkecil
+    null = Vt[rA:].T                     
+    x_min = np.linalg.pinv(A) @ b        
     return dict(rA=rA, rAb=rAb, konsisten=(rA == rAb), null=null,
                 x_min=x_min, resid=b - A @ x_min, s=s, n=n)
 
 
-# ---------------- input ----------------
+
 st.sidebar.header("Input")
 A0 = pd.DataFrame([[0, 1, 1, 0], [1, 0, -1, 0], [-1, -1, 0, -1], [0, 0, 0, 1]],
                   columns=["I1", "I2", "I3", "I4"], index=["Simpul A", "Simpul B", "Simpul C", "Simpul D"])
@@ -38,7 +38,7 @@ A = A_df.to_numpy(float)
 b = b_df.iloc[:, 0].to_numpy(float)
 r = analisis(A, b)
 
-# ---------------- hasil ----------------
+
 st.subheader("2. Rank dan konsistensi")
 m1, m2, m3 = st.columns(3)
 m1.metric("rank(A)", r["rA"])
