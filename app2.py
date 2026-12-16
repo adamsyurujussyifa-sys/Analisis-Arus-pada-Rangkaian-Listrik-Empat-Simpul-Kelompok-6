@@ -1,5 +1,5 @@
 """Dashboard SPL - Analisis Arus Rangkaian Listrik (KCL) (Portofolio Aljabar Matriks 2026)
-Jalankan:  streamlit run app.py
+Jalankan: streamlit run app2.py
 """
 import numpy as np
 import pandas as pd
